@@ -1,0 +1,8 @@
+theme = "GruvboxDark"
+#custom-shader = crt-shader-simple/crt-shader-simple.glsl
+
+window-padding-x = 10
+window-padding-y = 10
+
+macos-option-as-alt = left
+macos-titlebar-style = hidden
