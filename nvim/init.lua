@@ -3,7 +3,7 @@
 -- Lines and columns
 vim.opt.number = true				                  -- show line number
 vim.opt.relativenumber = true			            -- show relative line number
-vim.opt.cursorline =  true			              -- highlight cursor line
+vim.opt.cursorline =  false			              -- highlight cursor line
 vim.opt.scrolloff =  10				                -- keep 10 lines above/below cursor
 vim.opt.sidescrolloff = 10			              -- keep 10 columns left/right of cursor
 vim.opt.wrap = false				                  -- don't wrap lines
@@ -16,7 +16,7 @@ vim.opt.expandtab = true			                -- use spaces instead of tabs
 vim.opt.smartindent = true			              -- smart auto-indenting
 vim.opt.autoindent = true			                -- copy indent from current line
 
--- Search settings
+-- search settings
 vim.opt.ignorecase = true                     -- case insensitive search
 vim.opt.smartcase = true                      -- case sensitive if uppercase in search
 vim.opt.hlsearch = false                      -- don't highlight search results
@@ -101,15 +101,6 @@ map_pair("{", "}")
 map_pair('"', '"')
 map_pair("'", "'")
 
--- Setup plugins
--- My plugins
--- Floating TO-DO
-local todo_float = require("todofloat")
-todo_float.setup({
-  target_file = "~/.config/nvim/lua/todofloat/notes.md"
-})
-vim.keymap.set("n", "<leader>td", ":Td<CR>", {desc = "Open to-do list"})
-
 -- External plugins
 vim.pack.add({
   { src = "https://github.com/nvim-tree/nvim-tree.lua" }, -- File tree
@@ -146,3 +137,7 @@ vim.cmd.colorscheme("gruvbox")
 vim.api.nvim_set_hl(0, "Normal", {bg = "none"})
 vim.api.nvim_set_hl(0, "NormalNC", {bg = "none"})
 vim.api.nvim_set_hl(0, "EndOfBuffer", {bg = "none"})
+vim.api.nvim_set_hl(0, "SignColumn", {bg = "none"})
+vim.api.nvim_set_hl(0, "CursorLine", {bg = "none"})
+vim.api.nvim_set_hl(0, "StatusLine", {bg = "none"})
+vim.api.nvim_set_hl(0, "StatusLineNC", {bg = "none"})

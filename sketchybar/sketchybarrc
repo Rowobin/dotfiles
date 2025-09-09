@@ -28,7 +28,7 @@ sketchybar --add event aerospace_workspace_change
 workspace_defaults=(
   padding_right=16
   icon.color=0xFFB8BB26
-  background.color=0xFF282828
+  background.color=0xCC282828
   background.corner_radius=4
   background.height=24
   background.border_width=2
@@ -47,7 +47,7 @@ done
 
 sketchybar --add item front_app left \
            --set front_app script="$PLUGIN_DIR/front_app.sh" \
-                          label.color=0xFF282828 \
+                          label.color=0xCC282828 \
                           label.padding_left=12 \
                           label.padding_right=12 \
                           background.color=0xFFB8BB26 \
@@ -58,7 +58,7 @@ sketchybar --add item front_app left \
 sketchybar --add item clock right \
            --set clock update_freq=10 \
            --set clock script="$PLUGIN_DIR/clock.sh" \
-           --set clock label.color=0xFF282828 \
+           --set clock label.color=0xCC282828 \
            --set clock background.color=0xFFB8BB26 \
            --set clock background.height=24 \
            --set clock label.padding_right=12 \
@@ -70,7 +70,7 @@ sketchybar --add item battery right \
            --set battery script="$PLUGIN_DIR/battery.sh" \
            --set battery padding_right=12 \
            --set battery label.color=0xFFB8BB26 \
-           --set battery background.color=0xFF282828 \
+           --set battery background.color=0xCC282828 \
            --set battery background.border_width=2 \
            --set battery background.border_color=0xFFB8BB26 \
            --set battery background.height=24 \

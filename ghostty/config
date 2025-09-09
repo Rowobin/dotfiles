@@ -1,5 +1,7 @@
 theme = "GruvboxDark"
 #custom-shader = crt-shader-simple/crt-shader-simple.glsl
+background-opacity=0.75
+background-blur=20
 
 window-padding-x = 10
 window-padding-y = 10

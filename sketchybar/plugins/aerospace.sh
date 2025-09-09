@@ -9,6 +9,6 @@ for sid in $(aerospace list-workspaces --all); do
                                 background.color=0xFFB8BB26
   else
     sketchybar --set space.$sid icon.color=0xFFB8BB26 \
-                                background.color=0xFF282828
+                                background.color=0xCC282828
   fi
 done
