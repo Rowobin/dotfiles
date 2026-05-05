@@ -1,5 +1,8 @@
 -- Welcome to Rowobin's Neovim config
 
+-- Autocomplete
+vim.opt.autocomplete = true
+
 -- Lines and columns
 vim.opt.number = true				                  -- show line number
 vim.opt.relativenumber = true			            -- show relative line number
@@ -111,14 +114,29 @@ vim.pack.add({
 -- nvim-tree: File explorer
 require("nvim-tree").setup()
 -- Auto-close when file explorer is last window
-vim.api.nvim_create_autocmd("BufEnter", {
-  nested = true,
+vim.api.nvim_create_autocmd("QuitPre", {
   callback = function()
-    if #vim.api.nvim_list_wins() == 1 and require("nvim-tree.utils").is_nvim_tree_buf() then
-      vim.cmd "quit"
+    local tree_wins = {}
+    local floating_wins = {}
+    local wins = vim.api.nvim_list_wins()
+    for _, w in ipairs(wins) do
+      local bufname = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(w))
+      if bufname:match("NvimTree_") then
+        table.insert(tree_wins, w)
+      end
+      if vim.api.nvim_win_get_config(w).relative ~= "" then
+        table.insert(floating_wins, w)
+      end
     end
-  end
+    -- Only close the tree if it's not the only real window left
+    if #wins - #floating_wins - #tree_wins >= 1 then
+      for _, w in ipairs(tree_wins) do
+        vim.api.nvim_win_close(w, true)
+      end
+    end
+  end,
 })
+
 vim.keymap.set("n", "<leader>tt", ":NvimTreeToggle<CR>", { desc = "Toggle file tree" })
 vim.keymap.set("n", "<leader>ff", ":find ", { desc = "Find file" })                  
 
